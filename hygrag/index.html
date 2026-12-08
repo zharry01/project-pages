@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyGRAG — A Unified Framework for Context-Aware and Relation-Aware Graph RAG (WWW 2026)</title>
+<meta name="description" content="HyGRAG is a hierarchical Graph RAG framework that unifies context-aware and relation-aware retrieval through genuine knowledge fusion — clustering chunk and entity nodes together and summarizing them into community representations that transcend the source documents.">
+<link rel="stylesheet" href="../shared/site.css">
+</head>
+<body>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#top"><span class="dot"></span>HyGRAG</a>
+    <nav id="nav">
+      <a href="#abstract">Abstract</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="venue-row">
+      <span class="badge">WWW '26</span>
+      <span class="badge ghost">April 13–17, 2026 · Dubai, UAE</span>
+      <span class="badge ghost">CC BY 4.0</span>
+    </div>
+
+    <h1><span class="method">HyGRAG</span>: A Unified Framework for Context-Aware and Relation-Aware Graph Retrieval-Augmented Generation</h1>
+
+    <div class="authors">
+      <span class="a">Haoyang Zhong<sup>1</sup></span><span class="sep">·</span>
+      <span class="a corr">Yifei Sun<sup>2</sup><sup class="corr">*</sup></span><span class="sep">·</span>
+      <span class="a">Antong Zhang<sup>2</sup></span><span class="sep">·</span>
+      <span class="a">Chunping Wang<sup>3</sup></span><span class="sep">·</span>
+      <span class="a">Lei Chen<sup>3</sup></span><span class="sep">·</span>
+      <span class="a">Yang Yang<sup>2</sup></span>
+    </div>
+    <div class="affil">
+      <span><sup>1</sup>Nanyang Technological University, Singapore</span>
+      <span><sup>2</sup>Zhejiang University, Hangzhou, China</span>
+      <span><sup>3</sup>FinVolution Group, Shanghai, China</span>
+      <br><span style="color:var(--accent)"><sup>*</sup>Corresponding author</span>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="assets/paper.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        Paper (PDF)
+      </a>
+      <a class="btn" href="https://github.com/zjunet/HyGRAG" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        Code
+      </a>
+      <a class="btn" href="https://doi.org/10.1145/3774904.3792720" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        DOI
+      </a>
+      <a class="btn" href="#citation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <div class="logos">
+      <img class="logo" src="../shared/img/zju.png" alt="Zhejiang University">
+      <div class="logo-stack">
+        <img class="logo logo-finv" src="../shared/img/finvolution-logo.svg" alt="FinVolution Group">
+        <a class="logo-link" href="#top">FinLifeBench</a>
+      </div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat">
+        <div class="num">+9.7<small>%</small></div>
+        <div class="lbl">Average accuracy on <b>multi-hop reasoning</b> tasks</div>
+      </div>
+      <div class="stat">
+        <div class="num">+12.2<small>%</small></div>
+        <div class="lbl">Largest single-dataset gain, on <b>HotpotQA</b></div>
+      </div>
+      <div class="stat">
+        <div class="num">31<small>s</small></div>
+        <div class="lbl">LSH clustering time — vs. <b>10,965 s</b> for RAPTOR's GMM</div>
+      </div>
+      <div class="stat">
+        <div class="num">1–2<small>%</small></div>
+        <div class="lbl">Accuracy cost of <b>incremental corpus updates</b>, with no full rebuild</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABSTRACT ================= -->
+<section id="abstract">
+  <div class="wrap-narrow">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Abstract</div>
+      <h2>Beyond representations anchored to source text</h2>
+    </div>
+    <div class="abstract rv">
+      <p>Retrieval-Augmented Generation (RAG) has emerged as a paradigm for enhancing large language models with external knowledge, yet existing graph-based methods face a fundamental limitation: <strong>entity-centric and chunk-centric approaches operate on representations anchored to original text without true knowledge fusion</strong>. While entity-centric methods connect logically related content and chunk-centric methods preserve context, both retrieve information separately through similarity search, missing emergent understanding from their synthesis.</p>
+      <p>In this paper, we propose <strong>HyGRAG</strong>, a hierarchical graph RAG framework that transcends source documents by addressing three core challenges: constructing summaries that genuinely integrate contextual and relational information, leveraging these synthesized representations to access emergent knowledge during retrieval, and efficiently updating hierarchical structures for dynamic corpora. Specifically, we design <strong>hierarchical index structures over hybrid graphs with both chunk and entity nodes</strong>, then iteratively cluster them and generate LLM-based summaries. Then, we design <strong>context and relation-aware retrieval</strong> that searches across all abstraction levels while expanding through community membership. Moreover, we enable <strong>dynamic knowledge update through attachment-based algorithms</strong> with only local re-summarization. Experimental results show that HyGRAG improves the average accuracy of multi-hop reasoning tasks by <strong>9.7%</strong>, while maintaining reasonable efficiency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOTIVATION ================= -->
+<section id="motivation" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Motivation</div>
+      <h2>Two routes, one shared blind spot</h2>
+      <p>Graph RAG has split into two families. Each solves what the other cannot — and neither solves what a real query needs, which is <em>both</em>.</p>
+    </div>
+
+    <div class="vs rv" style="margin-bottom:34px">
+      <div class="panel fail">
+        <div class="hd">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.8 15.6M15.5 7.5 13.2 15.6M9 6h6"/></svg>
+          Entity-centric · relation-aware
+        </div>
+        <p><b>GraphRAG · HippoRAG · HiRAG · LightRAG.</b> Build a knowledge graph: nodes are extracted entities, edges are semantic relations.</p>
+        <p><b style="color:#15803d">Strength.</b> Excellent at multi-hop reasoning — traverse a relation path, e.g. <code>GPT-3 → OpenAI → Microsoft</code> for <em>"Which company acquired the developer of GPT-3?"</em></p>
+        <p><b style="color:#b42318">Weakness.</b> Entity extraction is <b>lossy</b>. NER and relation-extraction errors compound through the system, and the abstraction from text to entity discards the context that factual QA depends on. On factual benchmarks these methods <b>often underperform plain dense retrieval</b>.</p>
+      </div>
+      <div class="panel fail">
+        <div class="hd">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h16M4 15h10"/><path d="M18 15v5M15.5 17.5 18 20l2.5-2.5"/></svg>
+          Chunk-centric · context-aware
+        </div>
+        <p><b>RAPTOR · EraRAG.</b> Organize text chunks into a hierarchy by semantic similarity: leaves are raw chunks, parents are progressively more abstract summaries.</p>
+        <p><b style="color:#15803d">Strength.</b> Preserves full context and retrieves at multiple granularities — high accuracy on factual queries.</p>
+        <p><b style="color:#b42318">Weakness.</b> <b>Cannot capture explicit relations between entities scattered across chunks</b>, so it is ineffective when a query requires logical reasoning — e.g. finding every product affected by a given supply-chain disruption.</p>
+      </div>
+    </div>
+
+    <div class="quote rv" style="margin-bottom:34px">
+      "Existing methods optimize for either contextual completeness or relational structure, but real-world queries often require both."
+    </div>
+
+    <div class="callout rv" style="margin-bottom:44px">
+      <div class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="txt">
+        <strong>Key insight.</strong> Simply combining chunk and entity representations in a hybrid graph does not solve the problem: both representations <em>remain anchored to their original textual sources</em>. At retrieval time the two aspects are still fetched <em>separately</em> by similarity search, so the synergistic understanding that would emerge from their synthesis is never reached. For a query like <em>"the impact of renewable energy adoption on manufacturing industries"</em>, entity retrieval may surface solar-panel↔factory relations while chunk retrieval returns documents about energy costs — and <strong>neither captures the understanding that emerges only from combining both views</strong>. HyGRAG therefore clusters entities <em>and</em> chunks <em>together</em> and summarizes them into representations that encode relational logic and contextual background at once, creating knowledge that exists in no single source document.
+      </div>
+    </div>
+
+    <!-- Figure 1 -->
+    <div class="grid g-fig rv">
+      <figure>
+        <img src="assets/img/fig1-motivation.png" alt="Figure 1: Method performance across relation-aware and context-aware datasets with representative cases">
+        <figcaption><b>Figure 1.</b> Method performance using Qwen3-8B across relation-aware (MuSiQue) and context-aware (MultiHop-RAG) datasets, with representative cases.</figcaption>
+      </figure>
+
+      <div>
+        <h3 style="margin-bottom:6px">Both retrieval views are needed — separately, neither is enough</h3>
+        <p class="body" style="margin-bottom:18px">The left column is a relation-heavy multi-hop question; the right column is a context-heavy reading-comprehension question. HyGRAG is the only method that leads on both.</p>
+
+        <div class="trace">
+          <div class="trace-row ok">
+            <div class="rid">(a)</div>
+            <div>
+              <div class="q">Relation-aware · MuSiQue</div>
+              <div class="a"><em>"What is the name of the castle in the city Jan Klapáč was born in?"</em> → <span class="good">Prague Castle</span></div>
+              <div class="a"><span class="good">✓</span> <code>Jan Klapáč —[born in]→ Prague</code> &nbsp; <span class="good">✓</span> <code>Prague —[has castle]→ Prague Castle</code> &nbsp; <span class="bad">✗</span> <code>Casimir Pulaski —[born in]→ Warsaw</code> (distractor)</div>
+              <div class="a">The relation chain <em>is</em> the answer. Context-only retrieval returns the distractor instead.</div>
+            </div>
+          </div>
+          <div class="trace-row ok">
+            <div class="rid">(b)</div>
+            <div>
+              <div class="q">Context-aware · MultiHop-RAG</div>
+              <div class="a"><em>"…was there agreement between Polygon and Engadget on the immediate availability of the Steam Deck OLED units from Valve?"</em> → <span class="good">Yes</span></div>
+              <div class="a"><span class="good">✓</span> Polygon report at <code>18:00:00, Nov 9 2023</code> &nbsp; <span class="good">✓</span> Engadget review at <code>18:00:38, Nov 9 2023</code> &nbsp; <span class="bad">✗</span> Polygon report dated <code>2023-10-07</code>, category "entertainment" (mismatched time and category)</div>
+              <div class="a">The answer lives in the <em>context</em> of two documents — timestamps, categories and framing. Relation triples alone cannot express it.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:18px">
+          <div class="chart-card">
+            <div class="ct">MuSiQue · Accuracy</div>
+            <div class="cs">Qwen3-8B</div>
+            <div class="bars" data-bars>
+              <div class="bar-row"><span class="nm">LightRAG</span><div class="bar-track"><div class="bar-fill" style="width:90.3%"></div></div><span class="val">33.10</span></div>
+              <div class="bar-row"><span class="nm">HippoRAG2</span><div class="bar-track"><div class="bar-fill" style="width:70.5%"></div></div><span class="val">25.87</span></div>
+              <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:64.4%"></div></div><span class="val">23.60</span></div>
+              <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:64.5%"></div></div><span class="val">23.67</span></div>
+              <div class="bar-row"><span class="nm">L-GraphRAG</span><div class="bar-track"><div class="bar-fill" style="width:50.5%"></div></div><span class="val">18.53</span></div>
+              <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">36.67</span></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="ct">MultiHop-RAG · Accuracy</div>
+            <div class="cs">Qwen3-8B</div>
+            <div class="bars" data-bars>
+              <div class="bar-row"><span class="nm">LightRAG</span><div class="bar-track"><div class="bar-fill" style="width:82.6%"></div></div><span class="val">55.82</span></div>
+              <div class="bar-row"><span class="nm">HippoRAG2</span><div class="bar-track"><div class="bar-fill" style="width:94.7%"></div></div><span class="val">63.97</span></div>
+              <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:91.7%"></div></div><span class="val">61.93</span></div>
+              <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:89.0%"></div></div><span class="val">60.13</span></div>
+              <div class="bar-row"><span class="nm">L-GraphRAG</span><div class="bar-track"><div class="bar-fill" style="width:81.7%"></div></div><span class="val">55.20</span></div>
+              <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">67.57</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenges -->
+    <h3 class="rv" style="margin-top:52px;margin-bottom:8px">Three challenges — and the design that answers each</h3>
+    <p class="body rv" style="margin-bottom:20px">Each challenge is paired with a mechanism, not a workaround. The three together are what make the framework a <em>unification</em> rather than a concatenation of two existing pipelines.</p>
+
+    <div class="mapping rv">
+      <div class="map-row">
+        <div class="map-side cause">
+          <span class="t">CHALLENGE 1 · SUMMARY CONSTRUCTION</span>
+          <p>How do we build summaries that genuinely integrate context and relations, rather than concatenating the two?</p>
+        </div>
+        <div class="map-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="map-side fix">
+          <span class="t">STRUCTURE-AWARE CLUSTERING + STRUCTURED TEMPLATE</span>
+          <p>Cluster nodes with <b>graph structure-aware embeddings</b> (capturing textual similarity and relational connectivity at once), then prompt the LLM with a <b>four-part structured template</b> that explicitly demands synthesis of themes, entity roles, inter-entity relations and overall significance.</p>
+        </div>
+        <div class="map-scope">Result: genuine <b>knowledge fusion</b> — not aggregation of existing text.</div>
+      </div>
+      <div class="map-row">
+        <div class="map-side cause">
+          <span class="t">CHALLENGE 2 · RETRIEVAL OVER EMERGENT KNOWLEDGE</span>
+          <p>Summaries encode understanding that exists in no single source document. How can retrieval reach those synthesized insights <em>and</em> the supporting detail?</p>
+        </div>
+        <div class="map-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="map-side fix">
+          <span class="t">BI-LEVEL RETRIEVAL + COMMUNITY-MEMBERSHIP EXPANSION</span>
+          <p>Context-aware retrieval searches <b>every abstraction level</b>, from raw chunk to abstract community summary. Relation-aware retrieval then collects the <b>member entities of the retrieved communities</b> via cross-layer edges, merges them with directly retrieved entities, and filters their connected triples by similarity.</p>
+        </div>
+        <div class="map-scope">Result: macro understanding and micro evidence in <b>one</b> retrieval pass.</div>
+      </div>
+      <div class="map-row">
+        <div class="map-side cause">
+          <span class="t">CHALLENGE 3 · EFFICIENT DYNAMIC UPDATE</span>
+          <p>Real knowledge bases change continuously. Rebuilding the whole hierarchy for every new document is computationally unacceptable.</p>
+        </div>
+        <div class="map-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="map-side fix">
+          <span class="t">ATTACHMENT-BASED UPDATE WITH LOCAL RE-SUMMARIZATION</span>
+          <p>New content is matched bottom-up to the <b>most similar community at the most appropriate abstraction level</b>; only the communities on the <b>affected path to the root</b> are re-summarized. Everything else stays untouched.</p>
+        </div>
+        <div class="map-scope">Result: <b>≈1–2%</b> accuracy cost under incremental insertion, no full rebuild.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Method</div>
+      <h2>One hybrid graph, one hierarchy, two retrieval views</h2>
+      <p>The entire index is built <strong>offline</strong>, so online retrieval efficiency is never compromised by the added structure. Four components: hierarchical index construction, context- and relation-aware retrieval, retrieval-augmented generation, and dynamic knowledge update.</p>
+    </div>
+
+    <figure class="rv" style="margin-bottom:44px">
+      <img src="assets/img/fig2-architecture.png" alt="Figure 2: Overall architecture of HyGRAG">
+      <figcaption><b>Figure 2.</b> Overall architecture of HyGRAG. Documents are chunked and processed by NER / OpenIE / relation extraction into a <b>hybrid graph</b> with chunk nodes and entity nodes. Offline indexing applies Cleora embeddings and LSH clustering to build a multi-layer community hierarchy. Online, a query drives context-aware retrieval over the index structure, then relation-aware retrieval integrates relations, and a structured prompt template feeds the LLM.</figcaption>
+    </figure>
+
+    <div class="pipeline rv" style="margin-bottom:48px">
+      <div class="step">
+        <div class="idx"></div>
+        <div>
+          <h4>Hybrid graph construction</h4>
+          <p>Split the corpus into <b>overlapping</b> chunks and embed them with BGE-M3. Chunk-to-chunk edges are built <b>not</b> from shallow embedding similarity but from <b>shared entities</b> — two chunks are linked when they share more than <code>l = 3</code> entities. An LLM then extracts knowledge triples per chunk, and <b>membership edges</b> connect every entity to the chunks that mention it.</p>
+          <div class="io">
+            <span class="chip in">in: corpus D</span>
+            <span class="chip out">out: G_hybrid = (Vᶜ ∪ Vᵉ, Eᶜ ∪ Eᵉ ∪ Eᶜᵉ)</span>
+            <span class="chip">2 node types · 3 edge types</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="idx"></div>
+        <div>
+          <h4>Hierarchical indexing</h4>
+          <p><b>Cleora</b> produces structure-aware embeddings for every chunk and entity node. <b>Hyperplane LSH</b> hashes them into buckets; buckets outside <code>[S_min, S_max]</code> are split or merged. Each resulting community is summarized by an LLM and re-embedded, and the summaries become the nodes of the next layer — iterated up to <code>L = 4</code> levels.</p>
+          <div class="io">
+            <span class="chip in">in: G_hybrid</span>
+            <span class="chip out">out: T_index = {L₀ … L_L}</span>
+            <span class="chip">31 s clustering on MuSiQue</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="idx"></div>
+        <div>
+          <h4>Context- and relation-aware retrieval</h4>
+          <p>Encode the query with BGE-M3. <b>Context-aware:</b> retrieve top-k communities across <em>all</em> layers, top-k chunks, and top-k entities — each in its own vector space. <b>Relation-aware:</b> expand the entity set with the members of the retrieved communities, extract all connected triples, and keep the top-k by triplet-embedding similarity.</p>
+          <div class="io">
+            <span class="chip in">in: query q, T_index</span>
+            <span class="chip out">out: {P_ret, C_ret, E_ret, R_ret}</span>
+            <span class="chip">4 sets × k</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="idx"></div>
+        <div>
+          <h4>Structured generation &amp; dynamic update</h4>
+          <p>A structured prompt hierarchically organizes community summaries, ranked entities, relation triples and source chunks; the LLM must answer <em>only</em> from this payload and declare <code>"Insufficient information"</code> when evidence is missing. New documents are attached to the hierarchy with local re-summarization only.</p>
+          <div class="io">
+            <span class="chip in">in: R_final</span>
+            <span class="chip out">out: answer y</span>
+            <span class="chip">high fidelity to sources</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hybrid graph -->
+    <h3 class="rv" style="margin-bottom:8px">The hybrid graph</h3>
+    <p class="body rv" style="margin-bottom:20px">Two node types and three edge types. The cross-layer <em>membership</em> edges are what later let retrieval jump from an abstract community back down to concrete entities — the mechanism behind community-membership expansion.</p>
+
+    <div class="grid g2 rv" style="margin-bottom:44px">
+      <div class="eq-card">
+        <h4>Chunk-level graph</h4>
+        <div class="eq">e<sup>c</sup><sub>i</sub> = LM_Embedding(c<sub>i</sub>)<br>(c<sub>i</sub>, c<sub>j</sub>) ∈ E<sup>c</sup> ⟺ |E<sub>i</sub> ∩ E<sub>j</sub>| &gt; l</div>
+        <p>Chunks are embedded with BGE-M3, but the <b>edges</b> come from shared entities — a stronger semantic signal than surface embedding similarity. Threshold <code>l = 3</code>.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Entity-level graph</h4>
+        <div class="eq">T<sub>i</sub> = {(h, r, t) | h, t ∈ E<sub>i</sub>, r ∈ R<sub>i</sub>}<br>V<sup>e</sup> = ⋃ E<sub>i</sub> &nbsp;·&nbsp; E<sup>e</sup> = ⋃ T<sub>i</sub></div>
+        <p>An LLM extracts triples from every chunk; the union over chunks forms the global entity graph <code>G_e = (Vᵉ, Eᵉ)</code>.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Membership (cross-layer) edges</h4>
+        <div class="eq">C(e) = {c<sub>i</sub> ∈ C | e is mentioned in c<sub>i</sub>}<br>E<sup>ce</sup> = {(e, c) | e ∈ V<sup>e</sup>, c ∈ C(e)}</div>
+        <p>Every entity is linked to the chunks that mention it — the bridge between the relation view and the context view.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Hybrid knowledge graph</h4>
+        <div class="eq">G<sub>hybrid</sub> = (V<sup>c</sup> ∪ V<sup>e</sup>, E<sup>c</sup> ∪ E<sup>e</sup> ∪ E<sup>ce</sup>)</div>
+        <p>Rich information representation — but also higher online retrieval cost, which is exactly what the hierarchical index amortizes.</p>
+      </div>
+    </div>
+
+    <!-- Hierarchy -->
+    <h3 class="rv" style="margin-bottom:8px">Hierarchical indexing: structure-aware clustering, then fusion</h3>
+    <p class="body rv" style="margin-bottom:20px">This is where knowledge fusion actually happens. Clustering runs over the <em>hybrid</em> graph, so a community naturally mixes chunks and entities; the summary prompt then forces the LLM to articulate both the relational logic and the surrounding context in a single passage.</p>
+
+    <div class="grid g2 rv" style="margin-bottom:26px">
+      <div class="card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        </div>
+        <h4>Cleora → structure-aware embeddings</h4>
+        <p><code>z_v = Cleora(G_hybrid, v)</code> for every chunk and entity node. Unlike a text encoder, Cleora encodes <b>graph structure</b>: nodes that are connected — by shared entities, by relations, or by membership — land close together, regardless of surface wording.</p>
+      </div>
+      <div class="card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+        </div>
+        <h4>Hyperplane LSH → buckets</h4>
+        <p>Sample <code>k = 16</code> random hyperplanes and take the sign pattern of each embedding against them as a hash code. Nodes with small Hamming distance fall in the same bucket. Buckets larger than <code>S_max = 50</code> are split, smaller than <code>S_min = 5</code> are merged with a neighbour.</p>
+      </div>
+      <div class="card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 9h4M8 13h8M8 17h6"/></svg>
+        </div>
+        <h4>Four-part structured summary</h4>
+        <p>The community summarization prompt requires an explicit structure — <b>(1) key themes and topics, (2) important entities and their roles, (3) relationships and connections between them, (4) overall context and significance</b> — with a word cap (<code>300</code>) and a demand for dense semantics. The summary is written for a downstream <em>embedding</em> task, not for human reading.</p>
+      </div>
+      <div class="card">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4 3.4 7.4 8 8 4.6-.6 8-4 8-8V7l-8-4z"/></svg>
+        </div>
+        <h4>Iterate up the hierarchy</h4>
+        <p>Each summary is embedded (BGE-M3) and becomes a node of the next layer; hashing, bucketing and summarization repeat until depth <code>L = 4</code>. Leaves are the original hybrid-graph nodes; upper layers are progressively coarser semantic abstractions.</p>
+      </div>
+    </div>
+
+    <div class="callout rv" style="margin-bottom:48px">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div class="txt">The generation prompt receives <strong>four</strong> kinds of evidence: hierarchical community summaries <em>with similarity scores</em>, a ranked list of the most relevant entities, key entity relations as structured triples, and the most relevant source documents. Two explicit operating rules are enforced — the model <strong>must</strong> declare <code>"Insufficient information"</code> when evidence is missing, and is <strong>forbidden</strong> from fabricating anything absent from the context.</div>
+    </div>
+
+    <!-- Retrieval -->
+    <h3 class="rv" style="margin-bottom:8px">Bi-level retrieval</h3>
+    <p class="body rv" style="margin-bottom:20px">The final retrieval result is four sets of <code>k</code> elements each — community summaries (high-level understanding), chunks (detailed context), entities (key concepts) and relations (logical connections). Note that the three context-aware searches run in <em>different</em> vector spaces, matched to what each node type actually represents.</p>
+
+    <div class="grid g2 rv" style="margin-bottom:26px">
+      <div class="eq-card">
+        <h4>Context-aware — communities, across all layers</h4>
+        <div class="eq">P<sub>retrieved</sub> = TopK({ C ∈ ⋃<sub>ℓ=1..L</sub> L<sub>ℓ</sub> | sim(q, s<sub>C</sub>) }, k)</div>
+        <p>Searches <b>every</b> abstraction level, from the most specific to the most abstract, using summary embeddings <code>s_C</code>.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Context-aware — chunks and entities</h4>
+        <div class="eq">C<sub>retrieved</sub> = TopK({ c ∈ V<sup>c</sup> | sim(q, e<sup>c</sup><sub>c</sub>) }, k)<br>E<sup>context</sup><sub>retrieved</sub> = TopK({ e ∈ V<sup>e</sup> | sim(q, z<sub>e</sub>) }, k)</div>
+        <p>Chunks are matched with BGE-M3 embeddings; entities with <b>Cleora</b> structure-aware embeddings.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Relation-aware — membership expansion</h4>
+        <div class="eq">E<sub>all</sub> = E<sup>context</sup><sub>ret</sub> ∪ ⋃<sub>C∈P_ret</sub> { e ∈ V<sup>e</sup> | (e, C) ∈ E<sup>ce</sup> }</div>
+        <p>Follow the cross-layer edges into every retrieved community and collect its <b>member entities</b>, completing entity coverage that flat retrieval misses.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Relation-aware — triple extraction and filtering</h4>
+        <div class="eq">R<sub>all</sub> = {(h, r, t) ∈ E<sup>e</sup> | h ∈ E<sub>all</sub> ∨ t ∈ E<sub>all</sub>}<br>R<sub>retrieved</sub> = TopK({ (h,r,t) | z = LM_Emb(h ⊕ r ⊕ t) }, k)</div>
+        <p><code>|R_all|</code> can be large, so triples are embedded by concatenation and filtered to the top-k — controlling noise and LLM cost.</p>
+      </div>
+    </div>
+
+    <div class="algo rv" style="margin-bottom:48px">
+      <div class="hd"><span class="tag">Algorithm 2</span> Context and Relation-Aware Retrieval</div>
+<pre>q_emb  ← <span class="fn">LM_emb</span>(q)                                        <span class="cm">▷ BGE-M3 query encoding</span>
+
+<span class="cm">Step 1 — Context-Aware Retrieval</span>
+S_pool ← (⋃<sub>ℓ=1..L</sub> L<sub>ℓ</sub>) ∪ V<sup>c</sup>                          <span class="cm">▷ all abstraction levels + chunks</span>
+N_ctx  ← <span class="fn">TopK</span>(S_pool, q_emb, k)
+P_ret  ← { n ∈ N_ctx | n <span class="kw">is</span> Community }                <span class="cm">▷ summaries, separate for the prompt</span>
+C_ret  ← { n ∈ N_ctx | n <span class="kw">is</span> Chunk }
+E<sup>ctx</sup>_ret ← <span class="fn">TopK</span>(V<sup>e</sup>, q_emb, k)                          <span class="cm">▷ entities retrieved separately</span>
+
+<span class="cm">Step 2 — Relation-Aware Retrieval</span>
+E_expand ← ⋃<sub>C∈P_ret</sub> { e | (e, C) ∈ E<sup>ce</sup> }              <span class="cm">▷ community-membership expansion</span>
+E_all    ← E<sup>ctx</sup>_ret ∪ E_expand                            <span class="cm">▷ integrate entities</span>
+R_all    ← { (h, r, t) | h, t ∈ E_all }                   <span class="cm">▷ extract connected triplets</span>
+R_ret    ← <span class="fn">TopK</span>(R_all, q_emb, k)                        <span class="cm">▷ filter by similarity</span>
+
+<span class="cm">Step 3 — Generation</span>
+Ctx ← <span class="fn">Prompt</span>(P_ret, C_ret, E<sup>ctx</sup>_ret, R_ret)          <span class="cm">▷ structured prompt template</span>
+A   ← <span class="fn">LLM_gen</span>(q, Ctx)
+<span class="kw">return</span> A</pre>
+    </div>
+
+    <!-- Dynamic update -->
+    <h3 class="rv" style="margin-bottom:8px">Dynamic knowledge update</h3>
+    <p class="body rv" style="margin-bottom:20px">Because the index is built by clustering, new content can be integrated without touching the whole graph. All updates run offline, so online retrieval efficiency is unaffected.</p>
+
+    <div class="grid g2 rv" style="margin-bottom:26px">
+      <div class="eq-card">
+        <h4>Summarize the new content</h4>
+        <div class="eq">T<sub>new</sub> = ⋃<sub>i</sub> {(h, r, t) | h, t ∈ E<sup>new</sup><sub>i</sub>}<br>t<sub>new</sub> = LLM<sub>summarize</sub>(C<sub>new</sub> ∪ T<sub>new</sub>)<br>s<sub>new</sub> = LM_Embedding(t<sub>new</sub>)</div>
+        <p>New text is chunked, triples are extracted, and a single summary represents the whole insertion — chunks and relations together, exactly as at index time.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Attach at the right level</h4>
+        <div class="eq">ℓ* = min{ ℓ | ∃C ∈ L<sub>ℓ</sub> : sim(s<sub>new</sub>, s<sub>C</sub>) &gt; τ<sub>attach</sub> }</div>
+        <p>Walk bottom-up from <code>L₁</code> and attach to the first community whose similarity exceeds <code>τ_attach = 0.65</code>. If none qualifies at a layer, rise to the next.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Local re-summarization</h4>
+        <div class="eq">∀j ∈ {ℓ*, …, L}: t<sub>C_j</sub> ← LLM<sub>summarize</sub>(Children(C<sub>j</sub>))<br>s<sub>C_j</sub> ← LM_Embedding(t<sub>C_j</sub>)</div>
+        <p>Only the ancestors on the <b>path to the root</b> are regenerated. Unrelated subtrees keep their summaries and embeddings — the stability property that makes incremental updates affordable.</p>
+      </div>
+      <div class="eq-card">
+        <h4>Reconnect at the leaf level</h4>
+        <div class="eq">new edges ⟸ shared entities ∨ sim &gt; threshold</div>
+        <p>The original hybrid-graph construction rules are applied to the new nodes, so chunk-to-chunk and membership edges are rebuilt consistently with the static index.</p>
+      </div>
+    </div>
+
+    <div class="algo rv" style="margin-bottom:48px">
+      <div class="hd"><span class="tag">Algorithm 1</span> HyGRAG Hierarchical Index Construction</div>
+<pre><span class="cm">Require:</span> Corpus D, max layers L, split thresholds S_min, S_max
+<span class="cm">Ensure:</span>  Hierarchical index tree T_index
+
+<span class="cm">Phase 1 — Hybrid Graph Construction</span>
+C    ← <span class="fn">Chunking</span>(D)                                     <span class="cm">▷ 1,200-token chunks, 100-token overlap</span>
+V<sup>c</sup>   ← C ;  E<sup>c</sup> ← ∅
+<span class="kw">for</span> pair (c_i, c_j) <span class="kw">in</span> C <span class="kw">do</span>
+    <span class="kw">if</span> |Entities(c_i) ∩ Entities(c_j)| &gt; ε <span class="kw">then</span> E<sup>c</sup> ← E<sup>c</sup> ∪ {(c_i, c_j)}   <span class="cm">▷ shared-entity edge</span>
+G<sup>e</sup>   ← <span class="fn">ExtractTriplets</span>(C)                               <span class="cm">▷ LLM extracts (h, r, t)</span>
+E<sup>ce</sup>  ← { (e, c) | e ∈ V<sup>e</sup>, c ∈ C(e) }                   <span class="cm">▷ membership edges</span>
+G_hybrid ← (V<sup>c</sup> ∪ V<sup>e</sup>, E<sup>c</sup> ∪ E<sup>e</sup> ∪ E<sup>ce</sup>)
+
+<span class="cm">Phase 2 — Hierarchical Clustering</span>
+Z   ← <span class="fn">Cleora</span>(G_hybrid)                                   <span class="cm">▷ structure-aware embeddings</span>
+L_0 ← V(G_hybrid)
+<span class="kw">for</span> ℓ = 1 <span class="kw">to</span> L <span class="kw">do</span>
+    C_ℓ ← <span class="fn">LSH_Clustering</span>(L_{ℓ-1}, Z)                       <span class="cm">▷ hyperplane hashing</span>
+    L_ℓ ← ∅
+    <span class="kw">for</span> bucket ∈ C_ℓ <span class="kw">do</span>
+        B   ← <span class="fn">AdjustSize</span>(bucket, S_min, S_max)              <span class="cm">▷ split / merge</span>
+        t_B ← <span class="fn">LLM_summ</span>({ v | v ∈ B })                     <span class="cm">▷ four-part structured summary</span>
+        s_B ← <span class="fn">LM_emb</span>(t_B)                                  <span class="cm">▷ BGE-M3</span>
+        Z(s_B) ← s_B ;  L_ℓ ← L_ℓ ∪ {s_B} ;  <span class="fn">Parent</span>(B) ← s_B
+<span class="kw">return</span> T_index = {L_0, …, L_L}</pre>
+    </div>
+
+    <!-- Complexity + hyperparams -->
+    <h3 class="rv" style="margin-bottom:8px">Complexity and configuration</h3>
+    <p class="body rv" style="margin-bottom:20px">Retrieval uses FAISS with HNSW indices. Each index search is <code>O(log Nᵢ · d)</code>, and the three context-aware searches sum to <code>O(log N · d)</code>. Relation extraction and scoring add <code>O(k_e · d̄ · d)</code>, where <code>d̄</code> is the average node degree — so the whole pipeline stays <strong>sub-linear in graph size</strong> while supporting multi-granularity and relation-aware retrieval. Relative to plain chunk retrieval at <code>O(log N_c · d)</code>, the overhead is <code>O((log N_e + log N_p)·d + k_e·d̄·d)</code> — small and bounded.</p>
+
+    <div class="grid g-12 rv" style="margin-bottom:20px">
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Parameter</th><th>Symbol</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Cleora iterations</td><td class="cat">—</td><td>2</td></tr>
+              <tr><td>LSH hyperplanes</td><td class="cat">k</td><td>16</td></tr>
+              <tr><td>LSH min cluster size</td><td class="cat">S_min</td><td>5</td></tr>
+              <tr><td>LSH max cluster size</td><td class="cat">S_max</td><td>50</td></tr>
+              <tr><td>Max hierarchy levels</td><td class="cat">L</td><td>4</td></tr>
+              <tr><td>Community summary length</td><td class="cat">—</td><td>300</td></tr>
+              <tr><td>Shared-entity threshold</td><td class="cat">l</td><td>3</td></tr>
+              <tr><td>Attachment threshold</td><td class="cat">τ_attach</td><td>0.65</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note"><b>Table 8.</b> Hyperparameter settings used in all experiments.</div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Component</th><th>Choice</th></tr></thead>
+            <tbody>
+              <tr><td>Base LLM</td><td>Llama-3.1-8B-Instruct</td></tr>
+              <tr><td>Serving</td><td>vLLM, greedy decoding</td></tr>
+              <tr><td>Embedding</td><td>BGE-M3</td></tr>
+              <tr><td>Structure embedding</td><td>Cleora</td></tr>
+              <tr><td>Clustering</td><td>Hyperplane LSH</td></tr>
+              <tr><td>Chunking</td><td>1,200 tokens, 100 overlap</td></tr>
+              <tr><td>Retrieval</td><td>top-k = 5, FAISS + HNSW</td></tr>
+              <tr><td>Index graph</td><td>Hybrid (chunk + entity)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note"><b>Implementation.</b> For fair comparison, retrieval scale is held consistent across node types: <code>entities = communities + chunks = relations = top-k</code>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Experiments</div>
+      <h2>Best or near-best across five benchmarks</h2>
+      <p>Three task families — factual accuracy, reading comprehension and multi-hop reasoning — evaluated against 14 baselines spanning LLM-only, context-aware and relation-aware methods. All methods share the same retrieval scale and backbone.</p>
+    </div>
+
+    <div class="grid g3 rv" style="margin-bottom:40px">
+      <div class="card">
+        <span class="num-tag">FACTUAL ACCURACY</span>
+        <h4>PopQA</h4>
+        <p>Entity-centric factual questions, where extraction loss hurts relation-aware methods most. Metrics: Accuracy and Recall.</p>
+      </div>
+      <div class="card">
+        <span class="num-tag">READING COMPREHENSION</span>
+        <h4>QuALITY · MultiHop-RAG</h4>
+        <p>Long-context comprehension over news articles, where preserving surrounding context is decisive.</p>
+      </div>
+      <div class="card">
+        <span class="num-tag">MULTI-HOP REASONING</span>
+        <h4>MuSiQue · HotpotQA</h4>
+        <p>Compositional questions requiring relation paths <em>and</em> the context to interpret them.</p>
+      </div>
+    </div>
+
+    <!-- Interactive chart -->
+    <div class="chart-card rv" style="margin-bottom:44px">
+      <div class="ct">Accuracy by dataset</div>
+      <div class="cs">Llama-3.1-8B-Instruct, top-k = 5. Switch dataset to compare HyGRAG against the strongest baseline of each family.</div>
+      <div class="chart-tabs" id="tabs">
+        <button class="on" data-tab="popqa">PopQA</button>
+        <button data-tab="quality">QuALITY</button>
+        <button data-tab="multihop">MultiHop-RAG</button>
+        <button data-tab="musique">MuSiQue</button>
+        <button data-tab="hotpot">HotpotQA</button>
+      </div>
+
+      <div class="bars" data-panel="popqa" data-bars>
+        <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:92.6%"></div></div><span class="val">66.98</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:91.7%"></div></div><span class="val">66.33</span></div>
+        <div class="bar-row"><span class="nm">EraRAG</span><div class="bar-track"><div class="bar-fill" style="width:84.9%"></div></div><span class="val">61.40</span></div>
+        <div class="bar-row"><span class="nm">L-LightRAG</span><div class="bar-track"><div class="bar-fill" style="width:92.7%"></div></div><span class="val">67.05</span></div>
+        <div class="bar-row"><span class="nm">HippoRAG2</span><div class="bar-track"><div class="bar-fill" style="width:94.2%"></div></div><span class="val">68.12</span></div>
+        <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">72.34</span></div>
+      </div>
+
+      <div class="bars" data-panel="quality" data-bars hidden>
+        <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:92.7%"></div></div><span class="val">56.38</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:95.5%"></div></div><span class="val">58.08</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR-K</span><div class="bar-track"><div class="bar-fill" style="width:96.0%"></div></div><span class="val">58.34</span></div>
+        <div class="bar-row"><span class="nm">HiRAG</span><div class="bar-track"><div class="bar-fill" style="width:91.8%"></div></div><span class="val">55.83</span></div>
+        <div class="bar-row"><span class="nm">EraRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">60.79</span></div>
+        <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:97.9%"></div></div><span class="val">59.49</span></div>
+      </div>
+
+      <div class="bars" data-panel="multihop" data-bars hidden>
+        <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:79.3%"></div></div><span class="val">58.49</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:79.6%"></div></div><span class="val">58.72</span></div>
+        <div class="bar-row"><span class="nm">EraRAG</span><div class="bar-track"><div class="bar-fill" style="width:79.5%"></div></div><span class="val">58.67</span></div>
+        <div class="bar-row"><span class="nm">ArchRAG</span><div class="bar-track"><div class="bar-fill" style="width:82.2%"></div></div><span class="val">60.64</span></div>
+        <div class="bar-row"><span class="nm">HippoRAG2</span><div class="bar-track"><div class="bar-fill" style="width:83.6%"></div></div><span class="val">61.66</span></div>
+        <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">73.79</span></div>
+      </div>
+
+      <div class="bars" data-panel="musique" data-bars hidden>
+        <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:90.0%"></div></div><span class="val">32.30</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR</span><div class="bar-track"><div class="bar-fill" style="width:86.9%"></div></div><span class="val">31.17</span></div>
+        <div class="bar-row"><span class="nm">L-LightRAG</span><div class="bar-track"><div class="bar-fill" style="width:85.4%"></div></div><span class="val">30.63</span></div>
+        <div class="bar-row"><span class="nm">HippoRAG2</span><div class="bar-track"><div class="bar-fill" style="width:84.3%"></div></div><span class="val">30.23</span></div>
+        <div class="bar-row"><span class="nm">HiRAG</span><div class="bar-track"><div class="bar-fill" style="width:73.0%"></div></div><span class="val">26.20</span></div>
+        <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">35.87</span></div>
+      </div>
+
+      <div class="bars" data-panel="hotpot" data-bars hidden>
+        <div class="bar-row"><span class="nm">VanillaRAG</span><div class="bar-track"><div class="bar-fill" style="width:88.7%"></div></div><span class="val">60.97</span></div>
+        <div class="bar-row"><span class="nm">RAPTOR-K</span><div class="bar-track"><div class="bar-fill" style="width:89.1%"></div></div><span class="val">61.24</span></div>
+        <div class="bar-row"><span class="nm">EraRAG</span><div class="bar-track"><div class="bar-fill" style="width:88.8%"></div></div><span class="val">61.03</span></div>
+        <div class="bar-row"><span class="nm">HippoRAG</span><div class="bar-track"><div class="bar-fill" style="width:75.5%"></div></div><span class="val">51.89</span></div>
+        <div class="bar-row ours"><span class="nm">HyGRAG</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">68.72</span></div>
+      </div>
+    </div>
+
+    <!-- Table 1 -->
+    <div class="table-wrap rv" style="margin-bottom:14px">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr class="grp">
+              <th colspan="2"></th>
+              <th colspan="2">PopQA</th>
+              <th class="grp-sep">QuALITY</th>
+              <th colspan="2" class="grp-sep">MultiHop-RAG</th>
+              <th colspan="2" class="grp-sep">MuSiQue</th>
+              <th colspan="2" class="grp-sep">HotpotQA</th>
+            </tr>
+            <tr>
+              <th>Family</th><th>Method</th>
+              <th>Acc</th><th>Rec</th>
+              <th class="grp-sep">Acc</th>
+              <th class="grp-sep">Acc</th><th>Rec</th>
+              <th class="grp-sep">Acc</th><th>Rec</th>
+              <th class="grp-sep">Acc</th><th>Rec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cat">LLM-only</td><td>Zero-shot</td><td>15.37</td><td>5.62</td><td class="grp-sep">33.54</td><td class="grp-sep">27.93</td><td>20.84</td><td class="grp-sep">8.76</td><td>19.19</td><td class="grp-sep">27.36</td><td>32.97</td></tr>
+            <tr><td class="cat">LLM-only</td><td>Chain-of-Thought</td><td>16.03</td><td>5.58</td><td class="grp-sep">33.83</td><td class="grp-sep">28.13</td><td>21.01</td><td class="grp-sep">8.53</td><td>18.95</td><td class="grp-sep">27.77</td><td>38.88</td></tr>
+            <tr><td class="cat">Context-aware</td><td>VanillaRAG</td><td>66.98</td><td>31.64</td><td class="grp-sep">56.38</td><td class="grp-sep">58.49</td><td>37.52</td><td class="grp-sep">32.30</td><td>43.92</td><td class="grp-sep">60.97</td><td>64.24</td></tr>
+            <tr><td class="cat">Context-aware</td><td>RAPTOR</td><td>66.33</td><td>30.98</td><td class="grp-sep">58.08</td><td class="grp-sep">58.72</td><td>37.88</td><td class="grp-sep">31.17</td><td>43.47</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Context-aware</td><td>RAPTOR-K</td><td>66.26</td><td>30.86</td><td class="grp-sep">58.34</td><td class="grp-sep">57.82</td><td>37.45</td><td class="grp-sep">31.67</td><td>43.91</td><td class="grp-sep">61.24</td><td>65.19</td></tr>
+            <tr><td class="cat">Context-aware</td><td>EraRAG</td><td>61.40</td><td>29.94</td><td class="grp-sep"><b>60.79</b></td><td class="grp-sep">58.67</td><td>37.89</td><td class="grp-sep">26.70</td><td>38.93</td><td class="grp-sep">61.03</td><td>65.22</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>L-LightRAG</td><td>67.05</td><td>39.97</td><td class="grp-sep">48.05</td><td class="grp-sep">53.05</td><td>37.38</td><td class="grp-sep">30.63</td><td>43.66</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>G-LightRAG</td><td>23.52</td><td>11.26</td><td class="grp-sep">30.53</td><td class="grp-sep">52.15</td><td>35.42</td><td class="grp-sep">16.01</td><td>27.73</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>H-LightRAG</td><td>47.46</td><td>25.91</td><td class="grp-sep">38.60</td><td class="grp-sep">52.86</td><td>36.84</td><td class="grp-sep">18.73</td><td>29.41</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>HippoRAG</td><td>55.18</td><td>23.35</td><td class="grp-sep">46.10</td><td class="grp-sep">58.88</td><td>31.36</td><td class="grp-sep">20.00</td><td>32.54</td><td class="grp-sep">51.89</td><td>56.31</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>HippoRAG2</td><td>68.12</td><td>38.77</td><td class="grp-sep">45.98</td><td class="grp-sep">61.66</td><td>33.72</td><td class="grp-sep">30.23</td><td>39.23</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>L-GraphRAG</td><td>54.82</td><td>30.89</td><td class="grp-sep">50.01</td><td class="grp-sep">53.01</td><td>36.78</td><td class="grp-sep">14.57</td><td>28.72</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>HiRAG</td><td>53.18</td><td>30.47</td><td class="grp-sep">55.83</td><td class="grp-sep">54.00</td><td>38.09</td><td class="grp-sep">26.20</td><td>40.70</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>ArchRAG</td><td>30.81</td><td>14.04</td><td class="grp-sep">37.77</td><td class="grp-sep">60.64</td><td>33.44</td><td class="grp-sep">14.27</td><td>29.22</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr class="ours"><td class="cat">Ours</td><td>HyGRAG</td><td>72.34</td><td>43.51</td><td class="grp-sep">59.49</td><td class="grp-sep">73.79 <span style="font-weight:500;color:var(--ink-3)">(65.41)</span></td><td>44.05 <span style="font-weight:500;color:var(--ink-3)">(39.44)</span></td><td class="grp-sep">35.87</td><td>48.06</td><td class="grp-sep">68.72</td><td>70.79</td></tr>
+            <tr class="ours"><td class="cat">Ours</td><td>+Inference</td><td>72.38</td><td>43.62</td><td class="grp-sep">59.79</td><td class="grp-sep">74.33</td><td>44.09</td><td class="grp-sep">36.60</td><td>48.36</td><td class="grp-sep">69.10</td><td>71.08</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note"><b>Table 1.</b> Overall QA results (Accuracy / Recall) on static RAG query datasets with Llama-3.1-8B-Instruct. <b>OOT</b> = results that could not be obtained within two days. Values in parentheses denote results <em>without</em> explicitly prompting the model to state "Insufficient Information" when possible. HyGRAG is best on 8 of 9 reported cells and second on QuALITY, where EraRAG's forced <em>1 non-leaf + 4 leaf</em> retrieval policy reduces irrelevant context for reading comprehension.</div>
+    </div>
+
+    <div class="grid g2 rv" style="margin-bottom:44px">
+      <div class="callout">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+        <div class="txt"><strong>PopQA 72.34 / 43.51</strong> — exceeding all other methods by <strong>6.2%</strong> accuracy and <strong>8.9%</strong> recall. On MultiHop-RAG, <strong>65.41</strong> accuracy under the strict protocol is <strong>6.0%</strong> above the strongest baseline. MuSiQue and HotpotQA lead by an average of roughly <strong>11.1%</strong>.</div>
+      </div>
+      <div class="callout neutral">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <div class="txt"><strong>Higher-order community structure is not automatically useful.</strong> VanillaRAG, RAPTOR and EraRAG perform comparably on factual and multi-hop tasks — the benefit of a community hierarchy depends heavily on whether multi-hop content actually gets aggregated into the same community during offline indexing. HyGRAG's advantage is that clustering runs over the <em>hybrid</em> graph, so relation-linked content is aggregated by construction.</div>
+      </div>
+    </div>
+
+    <!-- Qwen3-8B -->
+    <h3 class="rv" style="margin-bottom:8px">Robustness to the base LLM</h3>
+    <p class="body rv" style="margin-bottom:18px">Swapping the backbone to <b>Qwen3-8B</b> (no-thinking mode), the overall trend holds — and one finding stands out: context-aware methods <em>degrade</em> on MuSiQue and HotpotQA, showing sensitivity to the base LLM, while HyGRAG remains competitive, exceeding other relation-aware methods by up to <b>10%</b> accuracy.</p>
+
+    <div class="table-wrap rv">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr class="grp"><th colspan="2"></th><th colspan="2">PopQA</th><th class="grp-sep">QuALITY</th><th colspan="2" class="grp-sep">MultiHop-RAG</th><th colspan="2" class="grp-sep">MuSiQue</th><th colspan="2" class="grp-sep">HotpotQA</th></tr>
+            <tr><th>Family</th><th>Method</th><th>Acc</th><th>Rec</th><th class="grp-sep">Acc</th><th class="grp-sep">Acc</th><th>Rec</th><th class="grp-sep">Acc</th><th>Rec</th><th class="grp-sep">Acc</th><th>Rec</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="cat">LLM-only</td><td>Zero-shot</td><td>25.23</td><td>9.83</td><td class="grp-sep">34.78</td><td class="grp-sep">47.10</td><td>27.33</td><td class="grp-sep">8.13</td><td>22.38</td><td class="grp-sep">30.01</td><td>36.62</td></tr>
+            <tr><td class="cat">LLM-only</td><td>Chain-of-Thought</td><td>30.52</td><td>14.75</td><td class="grp-sep">36.06</td><td class="grp-sep">60.02</td><td>31.37</td><td class="grp-sep">10.50</td><td>27.97</td><td class="grp-sep">32.90</td><td>41.15</td></tr>
+            <tr><td class="cat">Context-aware</td><td>VanillaRAG</td><td>63.83</td><td>35.00</td><td class="grp-sep">59.28</td><td class="grp-sep">61.93</td><td>37.40</td><td class="grp-sep">23.60</td><td>35.26</td><td class="grp-sep">51.54</td><td>55.15</td></tr>
+            <tr><td class="cat">Context-aware</td><td>RAPTOR</td><td>63.18</td><td>31.05</td><td class="grp-sep">60.87</td><td class="grp-sep">60.13</td><td>36.66</td><td class="grp-sep">23.67</td><td>35.37</td><td class="grp-sep">54.70</td><td>59.07</td></tr>
+            <tr><td class="cat">Context-aware</td><td>EraRAG</td><td class="na">OOT</td><td class="na">OOT</td><td class="grp-sep"><b>61.78</b></td><td class="grp-sep">61.78</td><td>36.85</td><td class="grp-sep na">OOT</td><td class="na">OOT</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>L-LightRAG</td><td>71.05</td><td>44.37</td><td class="grp-sep">58.41</td><td class="grp-sep">55.52</td><td>38.25</td><td class="grp-sep">33.10</td><td>47.52</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>HippoRAG</td><td>63.97</td><td>33.49</td><td class="grp-sep">56.65</td><td class="grp-sep">61.89</td><td>33.54</td><td class="grp-sep">24.90</td><td>38.88</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>HippoRAG2</td><td>67.12</td><td>35.22</td><td class="grp-sep">42.53</td><td class="grp-sep">63.97</td><td>36.24</td><td class="grp-sep">25.87</td><td>37.08</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr><td class="cat">Relation-aware</td><td>L-GraphRAG</td><td>58.32</td><td>33.24</td><td class="grp-sep">58.75</td><td class="grp-sep">55.20</td><td>38.04</td><td class="grp-sep">18.53</td><td>32.79</td><td class="grp-sep na">OOT</td><td class="na">OOT</td></tr>
+            <tr class="ours"><td class="cat">Ours</td><td>HyGRAG</td><td>73.84</td><td>46.17</td><td class="grp-sep">60.67</td><td class="grp-sep">73.87 <span style="font-weight:500;color:var(--ink-3)">(67.57)</span></td><td>45.09 <span style="font-weight:500;color:var(--ink-3)">(38.87)</span></td><td class="grp-sep">36.67</td><td>49.33</td><td class="grp-sep">72.18</td><td>72.67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note"><b>Table 10.</b> Overall QA results with Qwen3-8B as the base LLM; OOT denotes results that could not be obtained within two days. Using Qwen3-8B for <em>both</em> indexing and QA, HyGRAG stays competitive on most datasets and keeps leading on MuSiQue and HotpotQA, with accuracy gains of up to <b>21.36%</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANALYSIS ================= -->
+<section id="analysis">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Detailed Analysis</div>
+      <h2>Fusion, not concatenation</h2>
+    </div>
+
+    <!-- Table 3 -->
+    <h3 class="rv" style="margin-bottom:8px">Is HyGRAG just HiRAG + RAPTOR?</h3>
+    <p class="body rv" style="margin-bottom:18px">The sharpest test of the central claim. Take <b>RAPTOR</b> (the best context-aware method) for chunks and communities, and <b>HiRAG</b> (the strongest GraphRAG improvement on multi-hop path generation) for entities and relations, then splice them together — with and without HyGRAG's system prompt. If HyGRAG's advantage were merely prompt engineering or a concatenation of the two representations, this combination would match it.</p>
+
+    <div class="table-wrap rv" style="margin-bottom:14px">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr class="grp"><th></th><th colspan="3">MultiHop-RAG</th><th colspan="3" class="grp-sep">MuSiQue</th></tr>
+            <tr><th>Method</th><th>Accuracy</th><th>Recall</th><th>Tokens</th><th class="grp-sep">Accuracy</th><th>Recall</th><th>Tokens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HiRAG + RAPTOR</td><td>62.36</td><td>37.39</td><td>7,170.7</td><td class="grp-sep">31.30</td><td>43.80</td><td>3,277.2</td></tr>
+            <tr><td>HiRAG + RAPTOR <code>+prompt</code></td><td>70.27</td><td>41.37</td><td>7,280.2</td><td class="grp-sep">32.47</td><td>44.58</td><td>3,768.5</td></tr>
+            <tr class="ours"><td>HyGRAG</td><td>73.79</td><td>44.05</td><td>5,030.3</td><td class="grp-sep">35.87</td><td>48.06</td><td>1,720.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note"><b>Table 3.</b> Comparative performance and token cost against combining HiRAG and RAPTOR. The HyGRAG-style prompt helps the spliced system (62.36 → 70.27 on MultiHop-RAG) but it still falls short on both accuracy and recall — while HyGRAG uses <b>substantially fewer tokens</b>: 5,030.3 vs. 7,280.2 on MultiHop-RAG and <b>1,720.0 vs. 3,768.5</b> on MuSiQue, roughly 2.2× cheaper.</div>
+    </div>
+
+    <div class="callout rv" style="margin-bottom:44px">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></div>
+      <div class="txt">Conclusion: HyGRAG's integrated design is <strong>not</strong> a simple splicing of relational and contextual representations. Clustering chunk and entity nodes <em>together</em> and summarizing them jointly is what lets the LLM use contextual and relational knowledge more effectively during reasoning — and it does so at lower token cost.</div>
+    </div>
+
+    <!-- Ablation -->
+    <h3 class="rv" style="margin-bottom:8px">Ablation</h3>
+    <p class="body rv" style="margin-bottom:18px">Each of the three information sources is removed in turn. The chunk layer turns out to be the most load-bearing — which is itself evidence against the idea that a graph alone can carry factual QA.</p>
+
+    <div class="grid g-21 rv" style="margin-bottom:40px">
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr class="grp"><th></th><th colspan="2">MultiHop-RAG</th><th class="grp-sep">QuALITY</th><th colspan="2" class="grp-sep">PopQA</th></tr>
+              <tr><th>Variant</th><th>Acc</th><th>Rec</th><th class="grp-sep">Acc</th><th class="grp-sep">Acc</th><th>Rec</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ours"><td>HyGRAG (full)</td><td>65.41</td><td>39.44</td><td class="grp-sep">59.49</td><td class="grp-sep">72.34</td><td>43.51</td></tr>
+              <tr><td>w/o entity &amp; relation</td><td>64.35 <span style="color:#b42318">(−1.06)</span></td><td>39.08 <span style="color:#b42318">(−0.36)</span></td><td class="grp-sep"><b>60.20 <span style="color:#15803d">(+0.71)</span></b></td><td class="grp-sep">70.80 <span style="color:#b42318">(−1.54)</span></td><td>41.30 <span style="color:#b42318">(−2.21)</span></td></tr>
+              <tr><td>w/o community</td><td>65.02 <span style="color:#b42318">(−0.39)</span></td><td>39.01 <span style="color:#b42318">(−0.43)</span></td><td class="grp-sep">58.75 <span style="color:#b42318">(−0.74)</span></td><td class="grp-sep">71.92 <span style="color:#b42318">(−0.42)</span></td><td>43.18 <span style="color:#b42318">(−0.33)</span></td></tr>
+              <tr><td><b>w/o chunk</b></td><td><b>52.19 <span style="color:#b42318">(−13.22)</span></b></td><td><b>35.89 <span style="color:#b42318">(−3.55)</span></b></td><td class="grp-sep"><b>37.82 <span style="color:#b42318">(−21.67)</span></b></td><td class="grp-sep"><b>51.25 <span style="color:#b42318">(−21.09)</span></b></td><td><b>26.81 <span style="color:#b42318">(−16.70)</span></b></td></tr>
+              <tr><td>VanillaRAG</td><td>58.49</td><td>37.52</td><td class="grp-sep">56.38</td><td class="grp-sep">66.98</td><td>31.64</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note"><b>Table 2.</b> Ablation study (strict MultiHop-RAG protocol). Parenthetical values are deltas against the full model.</div>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <div class="card">
+          <span class="num-tag">CHUNK LAYER · MOST CRITICAL</span>
+          <h4>−13 to −22 points without it</h4>
+          <p>Removing chunks degrades every dataset most severely (MultiHop-RAG 65.41 → 52.19, QuALITY 59.49 → 37.82, PopQA 72.34 → 51.25). Chunks supply the foundational context and factual evidence that the relation layer interprets.</p>
+        </div>
+        <div class="card">
+          <span class="num-tag">ENTITY &amp; RELATION · A GENUINE COUNTEREXAMPLE</span>
+          <h4>QuALITY improves when removed</h4>
+          <p>Dropping relations costs accuracy on MultiHop-RAG and PopQA, but <b>improves QuALITY</b> (59.49 → 60.20). For reading comprehension with a smaller LLM, explicit relation cues can mislead when the answer requires inference rather than direct text matching — context-aware signals matter more.</p>
+        </div>
+        <div class="card">
+          <span class="num-tag">COMMUNITY · SMALL BUT CONSISTENT</span>
+          <h4>Stable contribution everywhere</h4>
+          <p>Removing communities costs a little on every dataset. Their role is to aggregate query-relevant high-order knowledge, provide semantic summaries, and optimize relation retrieval via membership expansion.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Efficiency -->
+    <h3 class="rv" style="margin-bottom:8px">Efficiency</h3>
+    <p class="body rv" style="margin-bottom:18px">On the query side, HyGRAG is markedly cheaper than other relation-aware methods, though more expensive than pure context-aware retrieval — the price of also retrieving relations. On the index side, the advantage is dramatic: hyperplane LSH replaces the GMM clustering that makes RAPTOR expensive, and the whole offline pipeline still beats LightRAG.</p>
+
+    <div class="grid g4 rv" style="margin-bottom:24px">
+      <div class="stat" style="text-align:left">
+        <div class="num">31<small>s</small></div>
+        <div class="lbl">LSH clustering on MuSiQue, vs. <b>10,965 s</b> for RAPTOR's GMM — a ~350× difference</div>
+      </div>
+      <div class="stat" style="text-align:left">
+        <div class="num">23,042<small>s</small></div>
+        <div class="lbl">Total offline indexing on MuSiQue — <b>21% faster</b> than LightRAG</div>
+      </div>
+      <div class="stat" style="text-align:left">
+        <div class="num">10.7<small>s</small></div>
+        <div class="lbl">Online query latency on MuSiQue — <b>7% faster</b> than all graph-based baselines</div>
+      </div>
+      <div class="stat" style="text-align:left">
+        <div class="num">9.97<small>GB</small></div>
+        <div class="lbl">RAM footprint, with <b>2.50 GB</b> GPU used only for the embedding model</div>
+      </div>
+    </div>
+
+    <div class="grid g-11 rv" style="margin-bottom:16px">
+      <figure>
+        <img src="assets/img/fig3-query-efficiency.png" alt="Figure 3: Comparison of query efficiency">
+        <figcaption><b>Figure 3.</b> Comparison of query efficiency — token cost and runtime per query on MultiHop-RAG and MuSiQue. HyGRAG sits near the cheap end of the relation-aware methods, far below HiRAG and the LightRAG variants.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/fig5-index-cost.png" alt="Figure 5: Corpus expansion indexing cost">
+        <figcaption><b>Figure 5.</b> Indexing cost when inserting 20% of the corpus — token cost (M) and runtime (s, log scale). HyGRAG stays close to the cheap context-aware methods while graph-based baselines such as L-GraphRAG pay orders of magnitude more.</figcaption>
+      </figure>
+    </div>
+    <p class="body rv" style="margin-bottom:44px">The summarization stage accounts for roughly <b>1 hour</b> — about <b>15%</b> of total indexing time — since every community requires one LLM call. That is the dominant cost, and it is paid once, offline.</p>
+
+    <!-- Corpus expansion -->
+    <h3 class="rv" style="margin-bottom:8px">Robustness to corpus expansion</h3>
+    <p class="body rv" style="margin-bottom:18px">The corpus is split by ratio; the remaining portion is inserted incrementally as updates, and QA performance is measured at each stage. Two findings: the <b>larger the initial corpus, the better the final performance</b> — communities formed from more data are higher quality — and incremental insertion costs only about <b>1–2%</b> relative to static construction, which makes HyGRAG practical for continuously updated knowledge bases.</p>
+
+    <figure class="rv" style="margin-bottom:44px">
+      <img src="assets/img/fig4-corpus-expansion.png" alt="Figure 4: Corpus expansion performance">
+      <figcaption><b>Figure 4.</b> Corpus expansion performance — Accuracy (left axis) and Recall (right axis) for MultiHop-RAG and PopQA as the ratio of incremental data grows from 0.0 to 0.9. Curves stay within a 1–2% band of the static index.</figcaption>
+    </figure>
+
+    <!-- Retriever robustness -->
+    <h3 class="rv" style="margin-bottom:8px">Robustness to the dense retriever</h3>
+    <p class="body rv" style="margin-bottom:18px">HyGRAG consistently outperforms the corresponding vanilla dense-retrieval baseline under <em>every</em> embedding model tested, and its performance rises with the quality of the underlying encoder — evidence that the framework composes with, rather than compensates for, the retriever.</p>
+
+    <div class="grid g-11 rv" style="margin-bottom:44px">
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead><tr class="grp"><th></th><th colspan="2">Vanilla RAG</th><th colspan="2" class="grp-sep">HyGRAG</th></tr>
+            <tr><th>Dense retriever</th><th>Acc</th><th>Rec</th><th class="grp-sep">Acc</th><th>Rec</th></tr></thead>
+            <tbody>
+              <tr><td>bge-m3</td><td>58.49</td><td>37.52</td><td class="grp-sep">65.41</td><td>39.44</td></tr>
+              <tr><td>Qwen3-E-0.6B</td><td>57.98</td><td>37.45</td><td class="grp-sep">65.49</td><td>39.39</td></tr>
+              <tr><td>text-embedding-v3</td><td>59.31</td><td>38.14</td><td class="grp-sep"><b>66.00</b></td><td><b>39.74</b></td></tr>
+              <tr><td>m-e5-large-instruct</td><td>58.76</td><td>37.83</td><td class="grp-sep">63.65</td><td>39.06</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note"><b>Table 9.</b> Performance under different embedding models on MultiHop-RAG. The HyGRAG gain over vanilla retrieval is <b>+6.92 / +7.51 / +6.69 / +4.89</b> points respectively.</div>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <div class="card">
+          <span class="num-tag">SUMMARY HALLUCINATION · APPENDIX C</span>
+          <h4>17% → 7% with a stronger summarizer</h4>
+          <p>Manually evaluating 100 sampled MuSiQue summaries: with Llama-3.1-8B-Instruct, <b>17%</b> contain hallucinated content (largely from injected external knowledge). Swapping in <b>gpt-4o-mini</b> halves it to <b>7%</b>. The framework lets you swap the LLM component — even a lightweight model still improves performance.</p>
+        </div>
+        <div class="card">
+          <span class="num-tag">INDEX SCALE · TABLE 6</span>
+          <h4>Up to 510k entities, 758k relations</h4>
+          <p>On HotpotQA, HyGRAG builds 66,559 chunk nodes, 510,457 entity nodes, 12,109 communities, 758,380 relations, 199,675 chunk–chunk edges and 647,454 chunk–entity edges — and still retrieves in sub-linear time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="findings rv">
+      <div class="finding">
+        <div class="k">1</div>
+        <div>
+          <h4>Parametric knowledge is not enough</h4>
+          <p>Zero-shot and CoT are far below every retrieval method on all five datasets. The gap is largest on factual and reasoning-intensive tasks, where the model's parametric memory is both incomplete and unverifiable.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="k">2</div>
+        <div>
+          <h4>LightRAG's variants disagree sharply</h4>
+          <p>L-LightRAG reaches the highest baseline recall on PopQA (39.97), confirming that relation-aware retrieval does support factual accuracy — while G- and H-LightRAG perform poorly, because global high-level concepts are a poor match for highly specific queries.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="k">3</div>
+        <div>
+          <h4>Inference augmentation adds a further gain</h4>
+          <p>Adding one rule to the prompt encouraging the model to use domain knowledge for inference (<code>+Inference</code>) lifts MuSiQue by <b>2.0%</b> and HotpotQA by <b>0.4%</b>, on top of the retrieval gains.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section id="cases" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Case Studies</div>
+      <h2>Two questions, two failure modes of the baselines</h2>
+      <p>One multi-hop question where relation chains are the answer, one factual question where entity disambiguation is the answer. Both require the two views to be fused.</p>
+    </div>
+
+    <div class="grid g2 rv" style="margin-bottom:34px">
+      <div class="card">
+        <span class="num-tag">CASE 1 · MUSIQUE · MULTI-HOP</span>
+        <h4>"What is the name of the castle in the city Jan Klapáč was born in?"</h4>
+        <p style="margin-bottom:14px">Gold answer: <b>Prague Castle</b></p>
+        <div class="trace" style="box-shadow:none">
+          <div class="trace-row bad">
+            <div class="rid">L-LightRAG</div>
+            <div>
+              <div class="q">Right context, missing relation link</div>
+              <div class="a">Retrieves Jan Klapáč's birthplace (Prague, Protectorate of Bohemia and Moravia) but concludes: <em>"the data does not provide information about a specific castle in Prague."</em> <span class="bad">The relation edge to the target entity is absent.</span></div>
+            </div>
+          </div>
+          <div class="trace-row bad">
+            <div class="rid">VanillaRAG</div>
+            <div>
+              <div class="q">No structured retrieval → irrelevant answer</div>
+              <div class="a"><em>"the given context does not mention Jan Klapáč… Casimir Pulaski, a Polish general, was born in Warsaw."</em> <span class="bad">Answers about a different person entirely.</span></div>
+            </div>
+          </div>
+          <div class="trace-row ok">
+            <div class="rid">HyGRAG</div>
+            <div>
+              <div class="q">Full chain assembled across all four evidence types</div>
+              <div class="a"><span class="good">Entities</span> → identifies Prague Castle. <span class="good">Relations</span> → <code>jan klap —[born in]→ prague</code> and <code>prague castle —[located in]→ czech republic</code>. <span class="good">Documents</span> → "Jan Klapáč's birthplace as Prague, Protectorate of Bohemia and Moravia". <span class="good">Community summary</span> → "Prague Castle is a central entity associated with the architectural styles of Baroque and Mannerism".</div>
+              <div class="a"><span class="good">Answer: Prague Castle.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="num-tag">CASE 2 · POPQA · ENTITY DISAMBIGUATION</span>
+        <h4>"In what city was Paul Walker born?"</h4>
+        <p style="margin-bottom:14px">Gold answer: <b>Kilwinning / The Crossroads of Ayrshire</b></p>
+        <div class="trace" style="box-shadow:none">
+          <div class="trace-row bad">
+            <div class="rid">L-LightRAG</div>
+            <div>
+              <div class="q">Wrong individual</div>
+              <div class="a">Answers <em>"Balwyn or Colac, Victoria, Australia"</em> — the Paul Walker born in 1927. <span class="bad">Entity ambiguity unresolved.</span></div>
+            </div>
+          </div>
+          <div class="trace-row bad">
+            <div class="rid">RAPTOR</div>
+            <div>
+              <div class="q">Enumerates, then guesses</div>
+              <div class="a">Lists several people named Paul Walker and decides the most famous actor was born in Glendale, California; also mentions Shrewsbury, England and Altoona, Pennsylvania. <span class="bad">No mechanism to filter by relation consistency.</span></div>
+            </div>
+          </div>
+          <div class="trace-row ok">
+            <div class="rid">HyGRAG</div>
+            <div>
+              <div class="q">Relations + chunk evidence filter the candidates</div>
+              <div class="a"><span class="good">Relations</span> → five candidates: <code>born in</code> England, Scotland, Shrewsbury, Kilwinning, North Ayrshire. <span class="good">Documents</span> → conflicting birthplaces (Shrewsbury, England, 09 Mar 1966; Franklin, Georgia, 22 Oct 1935), revealing multiple individuals. Combining relation-level reasoning with chunk-level evidence filters out the irrelevant entities.</div>
+              <div class="a"><span class="good">Answer: Shrewsbury, England / Kilwinning / North Ayrshire.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout neutral rv" style="margin-bottom:34px">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <div class="txt">Taken together, the cases show that unification buys more than recall: it improves <strong>entity disambiguation</strong> and <strong>relational consistency</strong>, which in turn raise both factual accuracy and interpretability.</div>
+    </div>
+
+    <div class="grid g2 rv">
+      <div class="card">
+        <span class="num-tag">LIMITATIONS</span>
+        <h4>Known costs</h4>
+        <p>LLM-generated community summaries inevitably introduce some hallucination — 17% on a 100-sample MuSiQue audit with Llama-3.1-8B-Instruct, dropping to 7% with gpt-4o-mini. The framework mitigates this by allowing the summarizer to be swapped, and a lightweight model still yields improvements. On the query side, HyGRAG is more expensive than pure context-aware retrieval, since it additionally retrieves and reasons over relations.</p>
+      </div>
+      <div class="card">
+        <span class="num-tag">FUNDING &amp; LICENCE</span>
+        <h4>Open access</h4>
+        <p>Supported by the National Natural Science Foundation of China (No. 62322606, No. 62441605). Published under <b>Creative Commons Attribution 4.0 International (CC BY 4.0)</b>. Code, including all prompt templates, is available on GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section id="takeaways">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Takeaways</div>
+      <h2>Contributions</h2>
+    </div>
+    <div class="grid g2 rv">
+      <div class="card contrib">
+        <span class="num-tag">01</span>
+        <h4>Identifying the knowledge-fusion gap</h4>
+        <p>Entity-centric and chunk-centric Graph RAG both operate on representations anchored to original text — the former loses context, the latter loses explicit relations — and both retrieve <em>separately</em>, missing the understanding that emerges from their synthesis. HyGRAG makes genuine fusion a first-class objective rather than putting both representations into one hybrid graph.</p>
+      </div>
+      <div class="card contrib">
+        <span class="num-tag">02</span>
+        <h4>Hybrid graph + hierarchical index + bi-level retrieval</h4>
+        <p>Over a hybrid graph of chunk and entity nodes, Cleora structure-aware embeddings and hyperplane LSH iteratively cluster (4 levels), and a four-part structured LLM template produces summaries that fuse themes, entity roles, inter-entity relations and overall context. Retrieval is bi-level: context-aware across <em>all</em> abstraction levels, then relation-aware expansion through community membership.</p>
+      </div>
+      <div class="card contrib">
+        <span class="num-tag">03</span>
+        <h4>Attachment-based dynamic update</h4>
+        <p>New content is attached bottom-up to the first community exceeding <code>τ_attach = 0.65</code>, and only communities on the affected path to the root are re-summarized. Incremental insertion costs just <b>1–2%</b> accuracy; LSH clustering takes <b>31 s</b> vs. RAPTOR's GMM at 10,965 s, offline indexing is <b>21% faster</b> than LightRAG, and online queries are <b>7% faster</b> than every graph-based baseline.</p>
+      </div>
+      <div class="card contrib">
+        <span class="num-tag">04</span>
+        <h4>Consistent gains at competitive cost</h4>
+        <p>Best or near-best on all five benchmarks with Llama-3.1-8B-Instruct: PopQA <b>72.34 / 43.51</b>, MultiHop-RAG <b>73.79 / 44.05</b>, MuSiQue <b>35.87 / 48.06</b>, HotpotQA <b>68.72 / 70.79</b>, QuALITY 59.49 (second). Multi-hop reasoning <b>+9.7%</b> on average, factual accuracy <b>+6.2%</b>, up to <b>+12.2%</b> on HotpotQA — while using roughly <b>half</b> the tokens of a HiRAG+RAPTOR splice with the same prompt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CITATION ================= -->
+<section id="citation" class="alt">
+  <div class="wrap-narrow">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Citation</div>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib rv">
+      <button class="copy" id="copyBib">Copy</button>
+<pre id="bibText">@inproceedings{zhong2026hygrag,
+  title     = {A Unified Framework for Context-Aware and Relation-Aware Graph Retrieval-Augmented Generation},
+  author    = {Zhong, Haoyang and Sun, Yifei and Zhang, Antong and Wang, Chunping and Chen, Lei and Yang, Yang},
+  booktitle = {Proceedings of the ACM Web Conference 2026 (WWW '26)},
+  year      = {2026},
+  month     = {apr},
+  location  = {Dubai, United Arab Emirates},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  pages     = {12},
+  doi       = {10.1145/3774904.3792720},
+  isbn      = {979-8-4007-2307-0}
+}</pre>
+    </div>
+    <p class="body rv" style="margin-top:22px;text-align:center">
+      Questions? Contact <a href="mailto:yifeisun@zju.edu.cn" style="color:var(--accent)">Yifei Sun</a> (corresponding author).
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap inner">
+    <div>
+      <strong style="color:var(--ink)">HyGRAG</strong> · WWW '26 · DOI 10.1145/3774904.3792720<br>
+      Nanyang Technological University · Zhejiang University · FinVolution Group
+    </div>
+    <div class="sib">
+      <a href="../locorag/">→ LoCoRAG (EMNLP 2026)</a>
+      <a href="assets/paper.pdf" target="_blank" rel="noopener">Paper</a>
+      <a href="https://github.com/zjunet/HyGRAG" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Active nav
+const secs = [...document.querySelectorAll('section[id]')];
+const links = [...document.querySelectorAll('#nav a')];
+const onScroll = () => {
+  const y = window.scrollY + 140;
+  let cur = secs[0]?.id;
+  for (const s of secs) if (s.offsetTop <= y) cur = s.id;
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+};
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// Animate bars when visible
+const barIO = new IntersectionObserver((es) => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.bar-fill').forEach((b, i) => {
+      const w = b.style.width; b.style.width = '0%';
+      setTimeout(() => { b.style.width = w; }, 80 + i * 90);
+    });
+    barIO.unobserve(e.target);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-bars]').forEach(el => barIO.observe(el));
+
+// Dataset tabs
+const tabs = document.getElementById('tabs');
+tabs?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const key = b.dataset.tab;
+  document.querySelectorAll('[data-panel]').forEach(p => {
+    const show = p.dataset.panel === key;
+    p.hidden = !show;
+    if (show) p.querySelectorAll('.bar-fill').forEach((f, i) => {
+      const w = f.style.width; f.style.width = '0%';
+      setTimeout(() => { f.style.width = w; }, 60 + i * 70);
+    });
+  });
+});
+
+// BibTeX copy
+const btn = document.getElementById('copyBib');
+btn?.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('bibText').textContent).then(() => {
+    btn.textContent = 'Copied'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  });
+});
+</script>
+</body>
+</html>
